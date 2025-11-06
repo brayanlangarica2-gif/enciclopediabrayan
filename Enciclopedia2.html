@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenguajes de Programación - COBAEJ Dragon Ball</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0a0a2a;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo Dragon Ball mejorado */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background-goku {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a4a, #0a0a2a);
+            opacity: 0.9;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #ddd, transparent),
+                radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 160px 30px, #eee, transparent);
+            background-size: 200px 200px;
+            animation: twinkle 20s linear infinite;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+            100% { opacity: 0.3; }
+        }
+
+        /* Esferas del dragón flotantes con estrellas - TODAS NARANJAS */
+        .dragon-balls-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .dragon-ball-bg {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #FF8C00, inset 0 0 10px rgba(255,255,255,0.5);
+            border: 3px solid #FF4500;
+            animation: float-dragon-ball 20s infinite linear;
+            opacity: 0.7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: #000;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00);
+        }
+
+        .dragon-ball-bg::before {
+            content: "★";
+            position: absolute;
+            z-index: 2;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+        }
+
+        @keyframes float-dragon-ball {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(20px, -30px) rotate(90deg) scale(1.1);
+            }
+            50% {
+                transform: translate(40px, 0) rotate(180deg) scale(1);
+            }
+            75% {
+                transform: translate(20px, 30px) rotate(270deg) scale(1.1);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg) scale(1);
+            }
+        }
+
+        /* Contenedor para los 4 Gokus */
+        .gokus-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        /* Goku Base - Naranja tradicional */
+        .goku-base {
+            position: absolute;
+            width: 100px;
+            height: 125px;
+            z-index: 0;
+            opacity: 0.9;
+            animation: goku-fly-1 40s infinite linear;
+            filter: drop-shadow(0 0 10px #FFD700);
+        }
+
+        /* Goku SSJ Blue - Azul */
+        .goku-blue {
+            position: absolute;
+            width: 100px;
+            height: 125px;
+            z-index: 0;
+            opacity: 0.9;
+            animation: goku-fly-2 45s infinite linear;
+            filter: drop-shadow(0 0 10px #2196F3);
+        }
+
+        /* Goku SSJ God - Rojo */
+        .goku-red {
+            position: absolute;
+            width: 100px;
+            height: 125px;
+            z-index: 0;
+            opacity: 0.9;
+            animation: goku-fly-3 50s infinite linear;
+            filter: drop-shadow(0 0 10px #F44336);
+        }
+
+        /* Goku Ultra Instinct - Plateado */
+        .goku-silver {
+            position: absolute;
+            width: 100px;
+            height: 125px;
+            z-index: 0;
+            opacity: 0.9;
+            animation: goku-fly-4 55s infinite linear;
+            filter: drop-shadow(0 0 10px #E0E0E0);
+        }
+
+        .goku-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .goku-hair {
+            position: absolute;
+            top: 0;
+            left: 20px;
+            width: 60px;
+            height: 40px;
+            border-radius: 50% 50% 40% 40%;
+            transform: rotate(0deg);
+            z-index: 10;
+        }
+
+        /* Colores de cabello para cada transformación */
+        .goku-base .goku-hair {
+            background: #FFD700;
+            box-shadow: 
+                0 0 15px #FF8C00,
+                inset 0 0 10px #FFA500;
+        }
+
+        .goku-blue .goku-hair {
+            background: #42A5F5;
+            box-shadow: 
+                0 0 15px #1565C0,
+                inset 0 0 10px #2196F3;
+        }
+
+        .goku-red .goku-hair {
+            background: #EF5350;
+            box-shadow: 
+                0 0 15px #C62828,
+                inset 0 0 10px #F44336;
+        }
+
+        .goku-silver .goku-hair {
+            background: #E0E0E0;
+            box-shadow: 
+                0 0 15px #9E9E9E,
+                inset 0 0 10px #F5F5F5;
+        }
+
+        .goku-hair-spike {
+            position: absolute;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .spike-1 {
+            width: 20px;
+            height: 30px;
+            top: -12px;
+            left: 8px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .spike-2 {
+            width: 18px;
+            height: 28px;
+            top: -10px;
+            left: 28px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .spike-3 {
+            width: 19px;
+            height: 29px;
+            top: -11px;
+            left: 46px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .goku-face {
+            position: absolute;
+            top: 35px;
+            left: 30px;
+            width: 40px;
+            height: 30px;
+            background: #FFE0B2;
+            border-radius: 40% 40% 50% 50%;
+            border: 2px solid #D7CCC8;
+            z-index: 9;
+        }
+
+        .goku-eyes {
+            position: absolute;
+            top: 8px;
+            left: 4px;
+            width: 32px;
+            height: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .goku-eye {
+            width: 12px;
+            height: 6px;
+            background: #1A237E;
+            border-radius: 50%;
+            border: 1px solid #000;
+            animation: blink 5s infinite;
+        }
+
+        .goku-gi {
+            position: absolute;
+            top: 65px;
+            left: 15px;
+            width: 70px;
+            height: 60px;
+            border-radius: 40% 40% 30% 30%;
+            border: 2px solid;
+            z-index: 8;
+        }
+
+        /* Colores de GI para cada transformación */
+        .goku-base .goku-gi {
+            background: #FF5252;
+            border-color: #D32F2F;
+        }
+
+        .goku-blue .goku-gi {
+            background: #1565C0;
+            border-color: #0D47A1;
+        }
+
+        .goku-red .goku-gi {
+            background: #D32F2F;
+            border-color: #B71C1C;
+        }
+
+        .goku-silver .goku-gi {
+            background: #757575;
+            border-color: #424242;
+        }
+
+        .goku-gi-orange {
+            position: absolute;
+            top: 60px;
+            left: 20px;
+            width: 60px;
+            height: 35px;
+            border-radius: 30% 30% 0 0;
+            border: 2px solid;
+        }
+
+        /* Colores de la parte naranja del GI */
+        .goku-base .goku-gi-orange {
+            background: #FF9800;
+            border-color: #EF6C00;
+        }
+
+        .goku-blue .goku-gi-orange {
+            background: #42A5F5;
+            border-color: #1976D2;
+        }
+
+        .goku-red .goku-gi-orange {
+            background: #FF5252;
+            border-color: #D32F2F;
+        }
+
+        .goku-silver .goku-gi-orange {
+            background: #BDBDBD;
+            border-color: #757575;
+        }
+
+        .goku-arms {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100px;
+            height: 35px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .goku-arm {
+            width: 20px;
+            height: 35px;
+            background: #FFE0B2;
+            border-radius: 20px;
+            border: 2px solid #D7CCC8;
+        }
+
+        .arm-left {
+            transform: rotate(-20deg);
+            animation: arm-swing-left 2s infinite alternate;
+        }
+
+        .arm-right {
+            transform: rotate(20deg);
+            animation: arm-swing-right 2s infinite alternate;
+        }
+
+        .goku-ki {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            filter: blur(12px);
+            z-index: -1;
+            animation: ki-pulse 2s infinite alternate;
+        }
+
+        /* Colores de ki para cada transformación */
+        .goku-base .goku-ki {
+            background: radial-gradient(ellipse, rgba(255, 215, 0, 0.3), transparent 70%);
+        }
+
+        .goku-blue .goku-ki {
+            background: radial-gradient(ellipse, rgba(33, 150, 243, 0.3), transparent 70%);
+        }
+
+        .goku-red .goku-ki {
+            background: radial-gradient(ellipse, rgba(244, 67, 54, 0.3), transparent 70%);
+        }
+
+        .goku-silver .goku-ki {
+            background: radial-gradient(ellipse, rgba(224, 224, 224, 0.3), transparent 70%);
+        }
+
+        .goku-speed-lines {
+            position: absolute;
+            top: 50%;
+            left: -40px;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            filter: blur(2px);
+            animation: speed-line 0.5s infinite linear;
+        }
+
+        /* Animaciones de vuelo diferentes para cada Goku */
+        @keyframes goku-fly-1 {
+            0% {
+                transform: translate(-150px, -50px) rotate(0deg) scale(0.8);
+            }
+            25% {
+                transform: translate(80vw, 150px) rotate(10deg) scale(1);
+            }
+            50% {
+                transform: translate(40vw, 70vh) rotate(-5deg) scale(0.9);
+            }
+            75% {
+                transform: translate(90vw, 40vh) rotate(8deg) scale(1.1);
+            }
+            100% {
+                transform: translate(-150px, -50px) rotate(0deg) scale(0.8);
+            }
+        }
+
+        @keyframes goku-fly-2 {
+            0% {
+                transform: translate(120vw, 100px) rotate(5deg) scale(0.9);
+            }
+            25% {
+                transform: translate(30vw, 80vh) rotate(-8deg) scale(1);
+            }
+            50% {
+                transform: translate(-100px, 200px) rotate(12deg) scale(1.1);
+            }
+            75% {
+                transform: translate(70vw, 20vh) rotate(-10deg) scale(0.85);
+            }
+            100% {
+                transform: translate(120vw, 100px) rotate(5deg) scale(0.9);
+            }
+        }
+
+        @keyframes goku-fly-3 {
+            0% {
+                transform: translate(50vw, -100px) rotate(-10deg) scale(1);
+            }
+            25% {
+                transform: translate(10vw, 60vh) rotate(15deg) scale(0.9);
+            }
+            50% {
+                transform: translate(110vw, 90vh) rotate(-12deg) scale(1.05);
+            }
+            75% {
+                transform: translate(60vw, 30vh) rotate(8deg) scale(0.95);
+            }
+            100% {
+                transform: translate(50vw, -100px) rotate(-10deg) scale(1);
+            }
+        }
+
+        @keyframes goku-fly-4 {
+            0% {
+                transform: translate(90vw, 120px) rotate(12deg) scale(1.1);
+            }
+            25% {
+                transform: translate(20vw, 90vh) rotate(-15deg) scale(0.85);
+            }
+            50% {
+                transform: translate(-120px, 40vh) rotate(10deg) scale(1);
+            }
+            75% {
+                transform: translate(80vw, 70vh) rotate(-8deg) scale(1.05);
+            }
+            100% {
+                transform: translate(90vw, 120px) rotate(12deg) scale(1.1);
+            }
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% {
+                transform: scaleY(1);
+            }
+            95% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        @keyframes arm-swing-left {
+            0% {
+                transform: rotate(-20deg);
+            }
+            100% {
+                transform: rotate(-40deg);
+            }
+        }
+
+        @keyframes arm-swing-right {
+            0% {
+                transform: rotate(20deg);
+            }
+            100% {
+                transform: rotate(40deg);
+            }
+        }
+
+        @keyframes ki-pulse {
+            0% {
+                opacity: 0.2;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        @keyframes speed-line {
+            0% {
+                transform: translateX(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(80px);
+                opacity: 0;
+            }
+        }
+
+        /* Efecto de energía ki */
+        .ki-energy {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .ki {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,0.6), transparent 70%);
+            filter: blur(15px);
+            animation: ki-pulse-bg 10s infinite ease-in-out;
+        }
+
+        .ki1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .ki2 {
+            width: 200px;
+            height: 200px;
+            top: 70%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        .ki3 {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            left: 60%;
+            animation-delay: 6s;
+        }
+
+        @keyframes ki-pulse-bg {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(0.8);
+                opacity: 0.3;
+            }
+        }
+
+        /* Logo Dragon Ball en el fondo */
+        .db-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 15rem;
+            font-weight: bold;
+            color: rgba(255, 215, 0, 0.05);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+            z-index: -1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header con logos institucionales */
+        .institutional-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+
+        .institutional-logo {
+            height: 80px;
+            filter: drop-shadow(0 0 5px rgba(255,215,0,0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .institutional-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            flex-direction: column;
+        }
+
+        .dragon-ball {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px #FFD700, inset 0 0 10px rgba(255,255,255,0.5);
+            border: 3px solid #FF8C00;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .dragon-ball::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: #FF4500;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #FF4500;
+        }
+
+        .dragon-ball::after {
+            content: "4";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #000, 6px 6px 0 rgba(255,215,0,0.3);
+            color: #FFD700;
+            letter-spacing: 3px;
+            background: linear-gradient(to right, #FF8C00, #FFD700, #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #FFA500;
+            text-shadow: 2px 2px 0 #000;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 15px rgba(255,215,0,0.5);
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background: linear-gradient(to bottom, #FF8C00, #FF4500);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #8B0000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .filter-btn:hover::before {
+            left: 100%;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 0 #8B0000, 0 0 15px rgba(255,140,0,0.7);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(to bottom, #FFD700, #FF8C00);
+            box-shadow: 0 4px 0 #B8860B, 0 0 10px rgba(255,215,0,0.7);
+        }
+
+        .search-box {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            width: 300px;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.9);
+            border: 2px solid #FFD700;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* Tarjetas de lenguajes con logos - MEJORADAS */
+        .language-card {
+            background: rgba(10, 10, 40, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            z-index: 1;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .language-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #FFD700, #FF8C00, #FF4500);
+            z-index: 2;
+        }
+
+        .language-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7), 0 0 20px rgba(255,215,0,0.5);
+            border-color: #FFD700;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .language-logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 5px rgba(255,215,0,0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .language-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .language-name-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .language-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .language-type {
+            background: #FF4500;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .language-info {
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+            display: flex;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #FFA500;
+            min-width: 140px;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #e0e0e0;
+        }
+
+        .companies-list {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .company-item {
+            color: #FFD700;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .company-item::before {
+            content: "★";
+            margin-right: 8px;
+            color: #FF8C00;
+            font-size: 0.8rem;
+        }
+
+        .code-example {
+            background: #1e1e2e;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border-left: 4px solid #FF8C00;
+            position: relative;
+            z-index: 2;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .compiled { border-left-color: #4CAF50; }
+        .interpreted { border-left-color: #2196F3; }
+        .markup { border-left-color: #9C27B0; }
+
+        .power-level {
+            height: 12px;
+            background: #333;
+            border-radius: 6px;
+            margin-top: 15px;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        .power-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(to right, #4CAF50, #FFD700, #FF4500);
+            width: 0;
+            transition: width 1s ease-in-out;
+            position: relative;
+        }
+
+        .power-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .power-text {
+            text-align: right;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #FFA500;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #FFA500;
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            border: 1px solid #FFD700;
+        }
+
+        .scouter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #4a4a8a, #2a2a5a);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00ff00;
+            font-weight: bold;
+            border: 2px solid #00ff00;
+            box-shadow: 0 0 10px #00ff00;
+            z-index: 100;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .scouter:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .search-box {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .background-goku {
+                width: 100%;
+                height: 100%;
+                opacity: 0.5;
+            }
+            
+            .institutional-header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .institutional-logo {
+                height: 60px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .db-logo {
+                font-size: 8rem;
+            }
+            
+            .dragon-ball-bg {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .goku-base, .goku-blue, .goku-red, .goku-silver {
+                width: 70px;
+                height: 90px;
+            }
+            
+            .language-card {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="stars"></div>
+        <div class="background-goku"></div>
+        
+        <!-- 4 Gokus de diferentes colores -->
+        <div class="gokus-container">
+            <!-- Goku Base - Naranja -->
+            <div class="goku-base">
+                <div class="goku-ki"></div>
+                <div class="goku-speed-lines"></div>
+                <div class="goku-body">
+                    <div class="goku-hair">
+                        <div class="goku-hair-spike spike-1"></div>
+                        <div class="goku-hair-spike spike-2"></div>
+                        <div class="goku-hair-spike spike-3"></div>
+                    </div>
+                    <div class="goku-face">
+                        <div class="goku-eyes">
+                            <div class="goku-eye"></div>
+                            <div class="goku-eye"></div>
+                        </div>
+                    </div>
+                    <div class="goku-gi">
+                        <div class="goku-gi-orange"></div>
+                    </div>
+                    <div class="goku-arms">
+                        <div class="goku-arm arm-left"></div>
+                        <div class="goku-arm arm-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goku SSJ Blue - Azul -->
+            <div class="goku-blue">
+                <div class="goku-ki"></div>
+                <div class="goku-speed-lines"></div>
+                <div class="goku-body">
+                    <div class="goku-hair">
+                        <div class="goku-hair-spike spike-1"></div>
+                        <div class="goku-hair-spike spike-2"></div>
+                        <div class="goku-hair-spike spike-3"></div>
+                    </div>
+                    <div class="goku-face">
+                        <div class="goku-eyes">
+                            <div class="goku-eye"></div>
+                            <div class="goku-eye"></div>
+                        </div>
+                    </div>
+                    <div class="goku-gi">
+                        <div class="goku-gi-orange"></div>
+                    </div>
+                    <div class="goku-arms">
+                        <div class="goku-arm arm-left"></div>
+                        <div class="goku-arm arm-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goku SSJ God - Rojo -->
+            <div class="goku-red">
+                <div class="goku-ki"></div>
+                <div class="goku-speed-lines"></div>
+                <div class="goku-body">
+                    <div class="goku-hair">
+                        <div class="goku-hair-spike spike-1"></div>
+                        <div class="goku-hair-spike spike-2"></div>
+                        <div class="goku-hair-spike spike-3"></div>
+                    </div>
+                    <div class="goku-face">
+                        <div class="goku-eyes">
+                            <div class="goku-eye"></div>
+                            <div class="goku-eye"></div>
+                        </div>
+                    </div>
+                    <div class="goku-gi">
+                        <div class="goku-gi-orange"></div>
+                    </div>
+                    <div class="goku-arms">
+                        <div class="goku-arm arm-left"></div>
+                        <div class="goku-arm arm-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goku Ultra Instinct - Plateado -->
+            <div class="goku-silver">
+                <div class="goku-ki"></div>
+                <div class="goku-speed-lines"></div>
+                <div class="goku-body">
+                    <div class="goku-hair">
+                        <div class="goku-hair-spike spike-1"></div>
+                        <div class="goku-hair-spike spike-2"></div>
+                        <div class="goku-hair-spike spike-3"></div>
+                    </div>
+                    <div class="goku-face">
+                        <div class="goku-eyes">
+                            <div class="goku-eye"></div>
+                            <div class="goku-eye"></div>
+                        </div>
+                    </div>
+                    <div class="goku-gi">
+                        <div class="goku-gi-orange"></div>
+                    </div>
+                    <div class="goku-arms">
+                        <div class="goku-arm arm-left"></div>
+                        <div class="goku-arm arm-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Esferas del dragón en el fondo con estrellas - TODAS NARANJAS -->
+        <div class="dragon-balls-container">
+            <div class="dragon-ball-bg db1"></div>
+            <div class="dragon-ball-bg db2"></div>
+            <div class="dragon-ball-bg db3"></div>
+            <div class="dragon-ball-bg db4"></div>
+            <div class="dragon-ball-bg db5"></div>
+            <div class="dragon-ball-bg db6"></div>
+            <div class="dragon-ball-bg db7"></div>
+        </div>
+        
+        <!-- Efecto de energía ki -->
+        <div class="ki-energy">
+            <div class="ki ki1"></div>
+            <div class="ki ki2"></div>
+            <div class="ki ki3"></div>
+        </div>
+        
+        <!-- Logo Dragon Ball en el fondo -->
+        <div class="db-logo">龍</div>
+    </div>
+    
+    <div class="scouter">
+        <i class="fas fa-eye"></i>
+    </div>
+
+    <div class="container">
+        <!-- Header con logos institucionales -->
+        <div class="institutional-header">
+            <img src="logo cobaej.png" alt="COBAEJ" class="institutional-logo">
+            <img src="lobos cobaej.jpg" alt="Lobos COBAEJ" class="institutional-logo">
+            <img src="logo_la_pableeniza.png" alt="La Pableeniza" class="institutional-logo">
+        </div>
+
+        <header>
+            <div class="logo-container">
+                <div class="dragon-ball"></div>
+                <h1 class="logo">Lenguajes de Programación</h1>
+                <div class="dragon-ball"></div>
+            </div>
+            <p class="subtitle">COBAEJ - Domina estos lenguajes y alcanza el nivel de un Super Saiyajin</p>
+        </header>
+
+        <div class="controls">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="compiled">Compilados</button>
+            <button class="filter-btn" data-filter="interpreted">Interpretados</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+            <button class="filter-btn" data-filter="mobile">Móvil</button>
+            <input type="text" class="search-box" placeholder="Buscar lenguaje...">
+        </div>
+
+        <div class="languages-grid" id="languagesContainer">
+            <!-- Las tarjetas se generarán con JavaScript -->
+        </div>
+
+        <footer>
+            <p>COBAEJ - ¡Domina estos lenguajes y alcanza el nivel de un Super Saiyajin en programación! | Power Level: Over 9000!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Datos de los lenguajes de programación con información de empresas
+        const languages = [
+            {
+                name: "Swift",
+                type: "Compilado",
+                category: "compiled",
+                usage: "Desarrollo de aplicaciones iOS/macOS",
+                area: "mobile",
+                characteristic: "Lenguaje moderno y seguro de Apple",
+                example: `let saludo = "Hola, mundo!"\nprint(saludo)`,
+                power: 85,
+                logo: "swift.png",
+                companies: ["Apple", "Uber", "LinkedIn", "Airbnb", "Slack"]
+            },
+            {
+                name: "Ruby",
+                type: "Interpretado",
+                category: "interpreted",
+                usage: "Desarrollo web (Ruby on Rails)",
+                area: "web",
+                characteristic: "Sintaxis elegante y productiva",
+                example: `puts "Hola, mundo!"`,
+                power: 75,
+                logo: "ruby.png",
+                companies: ["GitHub", "Shopify", "Airbnb", "Twitch", "Hulu"]
+            },
+            {
+                name: "Python",
+                type: "Interpretado",
+                category: "interpreted",
+                usage: "Web, Data Science, IA, scripting",
+                area: "web",
+                characteristic: "Sintaxis clara y versátil",
+                example: `print("Hola, mundo!")`,
+                power: 90,
+                logo: "phyton.png",
+                companies: ["Google", "NASA", "Instagram", "Spotify", "Netflix"]
+            },
+            {
+                name: "Java",
+                type: "Compilado (JVM)",
+                category: "compiled",
+                usage: "Aplicaciones empresariales, Android",
+                area: "mobile",
+                characteristic: "Write once, run anywhere",
+                example: `public class HolaMundo {\n    public static void main(String[] args) {\n        System.out.println("Hola, mundo!");\n    }\n}`,
+                power: 88,
+                logo: "java.png",
+                companies: ["Amazon", "Twitter", "Uber", "LinkedIn", "eBay"]
+            },
+            {
+                name: "JavaScript",
+                type: "Interpretado",
+                category: "interpreted",
+                usage: "Desarrollo web frontend/backend",
+                area: "web",
+                characteristic: "Lenguaje de la web, asíncrono",
+                example: `console.log("Hola, mundo!");`,
+                power: 95,
+                logo: "javascript.png",
+                companies: ["Google", "Facebook", "Netflix", "PayPal", "Uber"]
+            },
+            {
+                name: "PHP",
+                type: "Interpretado",
+                category: "interpreted",
+                usage: "Desarrollo web del servidor",
+                area: "web",
+                characteristic: "Especializado para web",
+                example: `<?php\necho "Hola, mundo!";\n?>`,
+                power: 80,
+                logo: "php.png",
+                companies: ["Facebook", "Wikipedia", "WordPress", "Yahoo", "Flickr"]
+            },
+            {
+                name: "HTML",
+                type: "Lenguaje de marcado",
+                category: "interpreted",
+                usage: "Estructura web",
+                area: "web",
+                characteristic: "Base de toda página web",
+                example: `<!DOCTYPE html>\n<html>\n<body>\n    <h1>Hola, mundo!</h1>\n</body>\n</html>`,
+                power: 70,
+                logo: "html.png",
+                companies: ["Google", "Facebook", "Amazon", "Microsoft", "Apple"]
+            },
+            {
+                name: "CSS",
+                type: "Lenguaje de estilos",
+                category: "interpreted",
+                usage: "Diseño y presentación web",
+                area: "web",
+                characteristic: "Estiliza documentos HTML",
+                example: `body {\n    background-color: lightblue;\n    font-family: Arial;\n}`,
+                power: 65,
+                logo: "css.png",
+                companies: ["Google", "Apple", "Microsoft", "Netflix", "Spotify"]
+            },
+            {
+                name: "C",
+                type: "Compilado",
+                category: "compiled",
+                usage: "Sistemas operativos, embedded",
+                area: "systems",
+                characteristic: "Eficiencia y control de bajo nivel",
+                example: `#include <stdio.h>\n\nint main() {\n    printf("Hola, mundo!\\n");\n    return 0;\n}`,
+                power: 92,
+                logo: "c.png",
+                companies: ["Microsoft", "Apple", "Linux", "Oracle", "IBM"]
+            },
+            {
+                name: "C++",
+                type: "Compilado",
+                category: "compiled",
+                usage: "Juegos, aplicaciones de alto rendimiento",
+                area: "systems",
+                characteristic: "C con programación orientada a objetos",
+                example: `#include <iostream>\n\nint main() {\n    std::cout << "Hola, mundo!" << std::endl;\n    return 0;\n}`,
+                power: 94,
+                logo: "c++.png",
+                companies: ["Google", "Adobe", "Microsoft", "Amazon", "Mozilla"]
+            },
+            {
+                name: "C#",
+                type: "Compilado (CLR)",
+                category: "compiled",
+                usage: "Aplicaciones Windows, juegos (Unity)",
+                area: "systems",
+                characteristic: "Lenguaje de Microsoft similar a Java",
+                example: `using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hola, mundo!");\n    }\n}`,
+                power: 87,
+                logo: "ca.png",
+                companies: ["Microsoft", "Stack Overflow", "Delivery Hero", "GoDaddy", "Intel"]
+            }
+        ];
+
+        // Función para renderizar las tarjetas de lenguajes
+        function renderLanguages(filteredLanguages = languages) {
+            const container = document.getElementById('languagesContainer');
+            container.innerHTML = '';
+
+            filteredLanguages.forEach(lang => {
+                const card = document.createElement('div');
+                card.className = `language-card ${lang.category}`;
+                
+                // Determinar clase para el ejemplo de código
+                let codeClass = '';
+                if (lang.type.includes('Compilado')) codeClass = 'compiled';
+                else if (lang.type.includes('Interpretado')) codeClass = 'interpreted';
+                else codeClass = 'markup';
+
+                // Generar lista de empresas
+                const companiesHTML = lang.companies.map(company => 
+                    `<div class="company-item">${company}</div>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="language-name-container">
+                            <img src="${lang.logo}" alt="${lang.name}" class="language-logo" onerror="this.style.display='none'">
+                            <h2 class="language-name">${lang.name}</h2>
+                        </div>
+                        <span class="language-type">${lang.type}</span>
+                    </div>
+                    <div class="language-info">
+                        <div class="info-item">
+                            <span class="info-label">Uso principal:</span>
+                            <span class="info-value">${lang.usage}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Característica:</span>
+                            <span class="info-value">${lang.characteristic}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Empresas que lo usan:</span>
+                            <div class="info-value">
+                                <div class="companies-list">
+                                    ${companiesHTML}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-example ${codeClass}">
+                        <pre>${lang.example}</pre>
+                    </div>
+                    <div class="power-level">
+                        <div class="power-fill" style="width: ${lang.power}%"></div>
+                    </div>
+                    <div class="power-text">Nivel de Poder: ${lang.power}</div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Filtrado de lenguajes
+        function filterLanguages() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const searchBox = document.querySelector('.search-box');
+            
+            // Filtro por botones
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.getAttribute('data-filter');
+                    
+                    // Actualizar botón activo
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    let filtered = languages;
+                    
+                    if (filter !== 'all') {
+                        if (filter === 'compiled' || filter === 'interpreted') {
+                            filtered = languages.filter(lang => lang.category === filter);
+                        } else if (filter === 'web' || filter === 'mobile') {
+                            filtered = languages.filter(lang => lang.area === filter);
+                        }
+                    }
+                    
+                    // Aplicar también el filtro de búsqueda si existe
+                    const searchTerm = searchBox.value.toLowerCase();
+                    if (searchTerm) {
+                        filtered = filtered.filter(lang => 
+                            lang.name.toLowerCase().includes(searchTerm) ||
+                            lang.usage.toLowerCase().includes(searchTerm) ||
+                            lang.characteristic.toLowerCase().includes(searchTerm) ||
+                            lang.companies.some(company => company.toLowerCase().includes(searchTerm))
+                        );
+                    }
+                    
+                    renderLanguages(filtered);
+                });
+            });
+            
+            // Filtro por búsqueda
+            searchBox.addEventListener('input', () => {
+                const searchTerm = searchBox.value.toLowerCase();
+                const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                
+                let filtered = languages;
+                
+                if (activeFilter !== 'all') {
+                    if (activeFilter === 'compiled' || activeFilter === 'interpreted') {
+                        filtered = languages.filter(lang => lang.category === activeFilter);
+                    } else if (activeFilter === 'web' || activeFilter === 'mobile') {
+                        filtered = languages.filter(lang => lang.area === activeFilter);
+                    }
+                }
+                
+                if (searchTerm) {
+                    filtered = filtered.filter(lang => 
+                        lang.name.toLowerCase().includes(searchTerm) ||
+                        lang.usage.toLowerCase().includes(searchTerm) ||
+                        lang.characteristic.toLowerCase().includes(searchTerm) ||
+                        lang.companies.some(company => company.toLowerCase().includes(searchTerm))
+                    );
+                }
+                
+                renderLanguages(filtered);
+            });
+        }
+
+        // Efecto de scouter
+        function initScouter() {
+            const scouter = document.querySelector('.scouter');
+            scouter.addEventListener('click', () => {
+                scouter.style.animation = 'pulse 0.5s';
+                setTimeout(() => {
+                    scouter.style.animation = '';
+                    alert('¡COBAEJ - Nivel de poder detectado! Todos los lenguajes tienen un nivel superior a 8000!');
+                }, 500);
+            });
+        }
+
+        // Generar esferas del dragón dinámicamente
+        function generateDragonBalls() {
+            const container = document.querySelector('.dragon-balls-container');
+            
+            // Crear más esferas para un efecto más dinámico
+            for (let i = 0; i < 15; i++) {
+                const ball = document.createElement('div');
+                ball.className = 'dragon-ball-bg';
+                
+                // Posición aleatoria
+                ball.style.top = `${Math.random() * 100}%`;
+                ball.style.left = `${Math.random() * 100}%`;
+                
+                // Tamaño aleatorio
+                const size = 30 + Math.random() * 40;
+                ball.style.width = `${size}px`;
+                ball.style.height = `${size}px`;
+                
+                // Retraso de animación aleatorio
+                ball.style.animationDelay = `${Math.random() * 20}s`;
+                
+                // Duración de animación aleatoria
+                ball.style.animationDuration = `${15 + Math.random() * 15}s`;
+                
+                container.appendChild(ball);
+            }
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLanguages();
+            filterLanguages();
+            initScouter();
+            generateDragonBalls();
+            
+            // Animación de las barras de poder
+            setTimeout(() => {
+                document.querySelectorAll('.power-fill').forEach(fill => {
+                    fill.style.width = fill.style.width;
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
